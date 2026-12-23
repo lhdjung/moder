@@ -44,6 +44,18 @@ test_that("`check_factor_max_unique()` and `handle_max_unique_input()`
   expect_no_warning(mode_count_range(x17_factor, max_unique = "known"))
 })
 
+test_that("`handle_max_unique_input()` accounts for unused factor levels", {
+  x_unused <- factor(c(1:3, NA, NA), levels = 1:5)
+  y_unused <- factor(c(1, 2, NA), levels = 1:3)
+  z_unused <- factor(c(1, 1, 1, 2, rep(NA, 5)), levels = 1:3)
+  expect_equal(handle_max_unique_input(x_unused, "known", 3L, 2L, "test"), 5L)
+  expect_equal(mode_count_range(x_unused, max_unique = "known"), c(1L, 5L))
+  expect_equal(mode_count(y_unused, max_unique = "known"), NA_integer_)
+  expect_equal(mode_count_range(y_unused, max_unique = "known"), c(1L, 3L))
+  expect_equal(mode_frequency(y_unused, max_unique = "known"), NA_integer_)
+  expect_equal(mode_is_trivial(z_unused, max_unique = "known"), NA)
+})
+
 test_that("`decrease_na_amount()` throws an error when it should", {
   expect_error(decrease_na_amount(1:5, na.rm = TRUE,  na.rm.amount = 1))
   expect_error(decrease_na_amount(1:5, na.rm = FALSE, na.rm.amount = 0.5))

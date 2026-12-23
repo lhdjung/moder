@@ -118,6 +118,9 @@ handle_max_unique_input <- function(x, max_unique, n_unique_x, n_na, fn_name) {
     check_factor_max_unique(x, n_na, fn_name)
     return(NULL)
   } else if (max_unique == "known") {
+    if (is.factor(x)) {
+      n_unique_x <- nlevels(x)
+    }
     return(n_unique_x)
   } else {
     check_factor_max_unique(x, n_na, fn_name)
